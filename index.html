@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Закупка к празднику</title>
+<meta name="description" content="Калькулятор продуктов для праздничного стола: число гостей, меню, состав блюд и список покупок.">
+<meta name="theme-color" content="#0f4d3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="К празднику">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d17);--ink:light-dark(#14302a,#eef7f2);--mut:light-dark(#52685f,#a5bdb3);--line:light-dark(#d9e4de,#28453b);--soft:light-dark(#e9f3ee,#12302a);--or:#0f4d3c;--red:light-dark(#b3123f,#ff7d9c);--on:light-dark(#fff,#2b0614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px}h3{font-size:17px;margin:22px 0 4px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button.pri{background:var(--red);color:var(--on);border-color:transparent;font-weight:500}
+input:not([type=checkbox]),textarea{width:100%;min-height:44px;border:1px solid var(--mut);border-radius:10px;background:var(--bg);padding:8px 12px}
+input[type=checkbox]{width:24px;height:24px;accent-color:#b3123f;flex:none;margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2244%22%3E%3Cpath%20d%3D%22M0%204Q60%2034%20120%204%22%20fill%3D%22none%22%20stroke%3D%22%2306231b%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M120%204Q180%2034%20240%204%22%20fill%3D%22none%22%20stroke%3D%22%2306231b%22%20stroke-width%3D%222.5%22/%3E%3Cg%20transform%3D%22translate%2824%2014%29%22%3E%3Ccircle%20cy%3D%229%22%20r%3D%2212%22%20fill%3D%22%23ffd166%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%2306231b%22/%3E%3Cellipse%20cy%3D%229%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%23ffd166%22/%3E%3Ccircle%20cx%3D%22-1.8%22%20cy%3D%226.5%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2860%2019%29%22%3E%3Ccircle%20cy%3D%229%22%20r%3D%2212%22%20fill%3D%22%23ff5a5f%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%2306231b%22/%3E%3Cellipse%20cy%3D%229%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%23ff5a5f%22/%3E%3Ccircle%20cx%3D%22-1.8%22%20cy%3D%226.5%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2896%2014%29%22%3E%3Ccircle%20cy%3D%229%22%20r%3D%2212%22%20fill%3D%22%237fd1ff%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%2306231b%22/%3E%3Cellipse%20cy%3D%229%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%237fd1ff%22/%3E%3Ccircle%20cx%3D%22-1.8%22%20cy%3D%226.5%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28144%2014%29%22%3E%3Ccircle%20cy%3D%229%22%20r%3D%2212%22%20fill%3D%22%23ff5a5f%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%2306231b%22/%3E%3Cellipse%20cy%3D%229%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%23ff5a5f%22/%3E%3Ccircle%20cx%3D%22-1.8%22%20cy%3D%226.5%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28180%2019%29%22%3E%3Ccircle%20cy%3D%229%22%20r%3D%2212%22%20fill%3D%22%23ffd166%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%2306231b%22/%3E%3Cellipse%20cy%3D%229%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%23ffd166%22/%3E%3Ccircle%20cx%3D%22-1.8%22%20cy%3D%226.5%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28216%2014%29%22%3E%3Ccircle%20cy%3D%229%22%20r%3D%2212%22%20fill%3D%22%238ee28e%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%2306231b%22/%3E%3Cellipse%20cy%3D%229%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%238ee28e%22/%3E%3Ccircle%20cx%3D%22-1.8%22%20cy%3D%226.5%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3C/svg%3E") top center/240px 44px repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22300%22%3E%3Cg%20transform%3D%22translate%2850%2090%29%20scale%281%29%22%20opacity%3D%220.3%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%2860%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28120%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28240%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28300%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28210%2060%29%20scale%280.6%29%22%20opacity%3D%220.35%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%2860%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28120%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28240%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28300%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28280%20190%29%20scale%281.2%29%22%20opacity%3D%220.22%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%2860%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28120%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28240%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28300%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28130%20230%29%20scale%280.7%29%22%20opacity%3D%220.3%22%3E%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%2860%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28120%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28240%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3Cpath%20transform%3D%22rotate%28300%29%22%20d%3D%22M0%200V-13M0%20-8L-4%20-12M0%20-8L4%20-12%22/%3E%3C/g%3E%3C/g%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2240%22%20r%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22130%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22110%22%20r%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22190%22%20r%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22160%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22270%22%20r%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22275%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22305%22%20cy%3D%2270%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22/%3E%3C/svg%3E") top center,var(--or);color:#fff;padding-top:clamp(60px,6vw,76px)}.hero :focus-visible{outline-color:#ffd166}.hero .in{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,340px) minmax(0,340px);gap:28px;align-items:center}
+.hero svg{width:100%;display:block}.g{display:flex;align-items:center;gap:12px;margin:18px 0}
+.g button{width:56px;height:56px;font-size:28px;line-height:1;background:#c8193c;color:#fff;border:0;border-radius:50%;padding:0}
+.g input:not([type=checkbox]){width:96px;height:64px;font-size:36px;font-weight:700;text-align:center;background:#fff;color:#14302a;border:0;appearance:textfield;-moz-appearance:textfield}.g input::-webkit-inner-spin-button{appearance:none}
+.sum{font-size:18px;margin:0}.sum b{font-size:30px;display:block;line-height:1.15}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px}
+@media(max-width:960px){.hero .in{grid-template-columns:1fr 1fr;gap:16px}.hero .in>div{grid-column:1/3}}
+</style>
+<section class="band hero"><div class="in"><div>
+<h1>Закупка к празднику</h1>
+<label for="guests">Сколько человек за столом</label>
+<div class="g"><button id="gm" aria-label="Меньше гостей">−</button><input id="guests" type="number" min="1" max="60" inputmode="numeric"><button id="gp" aria-label="Больше гостей">+</button></div>
+<p class="sum" id="sum" aria-live="polite"></p></div>
+<svg id="table" viewBox="0 0 400 400" role="img" aria-label="Праздничный стол, вид сверху: приборов столько, сколько гостей"></svg>
+<img src="photo.jpg" width="736" height="736" alt="Мужчина в новогоднем колпаке ест салат"></div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.d{display:grid;grid-template-columns:24px 1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.d label{font-weight:500}.d small{grid-column:2/4;color:var(--mut);font-size:14px}.d a{color:var(--red)}
+.st{display:flex;align-items:center;gap:4px}.st button{width:44px;padding:0;font-size:20px}.st span{width:54px;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
+.ing{grid-column:2/4;margin:4px 0 0;padding:0;list-style:none;font-size:15px}.ing li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.ing li+li{border-top:1px dotted var(--line)}.ing b{font-weight:500;white-space:nowrap}
+.d{align-content:start}.d.off{color:var(--mut)}.d.off .st{visibility:hidden}.del{min-height:32px;padding:2px 10px;font-size:14px}
+</style>
+<section class="band"><div class="in"><h2>Меню</h2>
+<p class="mut">Готовые блюда — без лука и чеснока. Состав посчитан сразу на всех гостей. Справа от названия — сколько порций готовить на одного.</p>
+<div id="menu"></div><p style="margin-top:20px"><button id="add">Добавить своё блюдо</button></p></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.cols{columns:2 340px;column-gap:40px}.gr{break-inside:avoid;padding-bottom:20px}.gr h3{margin:0 0 4px}
+.r{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--line)}
+.r b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.r.done{color:var(--mut);text-decoration:line-through}
+</style>
+<section class="band lst"><div class="in"><h2>Список покупок</h2>
+<p class="mut">Всё сложено по выбранным блюдам. Консервы указаны без рассола, картофель, морковь и свёкла — неочищенными.</p>
+<div class="tools"><button id="copy" class="pri">Скопировать список</button><button id="unc">Снять отметки</button><button id="rst">Вернуть всё как было</button></div>
+<div id="list" class="cols"></div><p id="pantry" style="margin-top:20px"></p></div></section>
+
+<style>.lst{background:var(--soft)}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#06231bcc}
+dialog label{display:block;margin:12px 0 4px}dialog .tools{margin-bottom:0}.err{color:var(--red)}</style>
+<dialog id="ad"><form id="af"><h2>Своё блюдо</h2>
+<label for="an">Название</label><input id="an" autocomplete="off">
+<label for="ap">На сколько порций рецепт</label><input id="ap" inputmode="numeric" value="6">
+<label for="ai">Продукты, каждый с новой строки</label><textarea id="ai" rows="6" placeholder="Свёкла 600 г&#10;Сметана 200 г&#10;Яйца 3 шт"></textarea>
+<p class="err" id="ae"></p>
+<div class="tools"><button class="pri">Добавить</button><button type="button" data-x>Закрыть</button></div></form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// id:[название, единица, отдел]
+const P0={
+pot:['Картофель','г','o'],car:['Морковь','г','o'],beet:['Свёкла','г','o'],rom:['Салат романо или айсберг','г','o'],cher:['Помидоры черри','г','o'],cuc:['Огурцы свежие','г','o'],tom:['Помидоры','г','o'],lem:['Лимон','шт','o'],grap:['Виноград','г','o'],mand:['Мандарины','г','o'],
+fil:['Куриное филе','г','m'],leg:['Куриные голени','г','m'],doc:['Колбаса докторская','г','m'],ham:['Ветчина в нарезке','г','m'],
+fish:['Филе красной рыбы, например горбуши','г','f'],crab:['Крабовые палочки','г','f'],trout:['Форель слабосолёная','г','f'],herr:['Сельдь, филе','г','f'],cav:['Икра красная','г','f'],
+eggs:['Яйца','шт','y'],parm:['Пармезан или твёрдый сыр','г','y'],chee:['Сыр полутвёрдый','г','y'],curd:['Творожный сыр сливочный','г','y'],but:['Масло сливочное','г','y'],
+corn:['Кукуруза консервированная','г','b'],peas:['Горошек консервированный','г','b'],pick:['Огурцы солёные или маринованные','г','b'],sprat:['Шпроты','г','b'],rice:['Рис','г','b'],mayo:['Майонез','г','b'],must:['Горчица','г','b'],soy:['Соевый соус','мл','b'],oil:['Масло подсолнечное','мл','b'],
+bat:['Батон','г','h'],tart:['Тарталетки','шт','h'],crou:['Сухарики пшеничные без чеснока','г','h']};
+const G=[['o','Овощи и фрукты'],['m','Мясо и колбасы'],['f','Рыба и морепродукты'],['y','Сыр, масло, яйца'],['b','Консервы, крупы, соусы'],['h','Хлеб и тарталетки'],['z','Другое']];
+const X={crab:'соль',oliv:'соль, перец',caes:'соль, перец',shub:'соль, перец',legs:'паприка, перец',fish:'розмарин, соль, перец',pota:'розмарин, соль, перец',ttr:'укроп',cana:'шпажки',tsp:'укроп',egg:'соль, перец',veg:'соль, зелень'};
+const TJ=['Т—Ж','https://t-j.ru/salator/'],VV=['ВкусВилл','https://vkusvill.ru/media/journal/novogodnee-menyu-7-retseptov-blyud-kotorye-ukrasyat-vash-prazdnik.html'];
+// id, группа, название, порций, продукты, пояснение, источник, порций на гостя, включено
+const D0=[
+['crab','Салаты','Крабовый салат без лука',12,{crab:450,eggs:8,rice:200,corn:370,mayo:330},'порция 150 г',TJ,1,1],
+['oliv','Салаты','Оливье классический',12,{pot:390,car:295,eggs:5,doc:270,pick:86,peas:270,mayo:160},'порция 150 г',TJ,1,1],
+['caes','Салаты','Цезарь с курицей',4,{fil:250,rom:225,cher:90,parm:40,crou:40,mayo:80,must:10,lem:.25},'порция около 170 г; соус упрощён: майонез, горчица, лимон, сыр',['ВкусВилл','https://vkusvill.ru/media/recipes/salat-tsezar-klassicheskiy-.html'],1,1],
+['shub','Салаты','Селёдка под шубой без лука',12,{herr:325,mayo:80,beet:650,pot:270,car:270,eggs:3},'порция 150 г',TJ,1,0],
+['legs','Горячее','Куриные ножки в духовке',3,{leg:800,lem:.5,soy:45,must:30,oil:30},'порция 270 г с костью; чеснок убран',['Т—Ж','https://t-j.ru/chicken-legs/'],.75,1],
+['fish','Горячее','Рыба, запечённая с лимоном',6,{fish:900,oil:45,lem:2},'порция 150 г; чеснок убран',['Лайфхакер','https://lifehacker.ru/recipe/losos-zapechyonnyj-s-limonom-i-rozmarinom/'],.5,1],
+['pota','Горячее','Картофель на гарнир, запечённый',3,{pot:600,oil:30},'порция 200 г сырого; лук и чеснок убраны',['Т—Ж','https://t-j.ru/chicken-potatoes-oven/'],1,1],
+['ttr','Закуски','Тарталетки с форелью и огурцом',8,{tart:16,curd:140,trout:130,cuc:120},'2 штуки на порцию, идея закуски',0,1,1],
+['roll','Закуски','Рулетики из ветчины с сыром',8,{ham:200,chee:150,eggs:2,mayo:40},'2 штуки на порцию, идея закуски',0,1,1],
+['cana','Закуски','Канапе: сыр и виноград',8,{chee:200,grap:250},'3 шпажки на порцию, идея закуски',0,1,1],
+['tsp','Закуски','Тарталетки со шпротами',8,{tart:16,mayo:120,pick:50,sprat:175},'2 штуки на порцию; зелёный лук убран',VV,1,0],
+['egg','Закуски','Фаршированные яйца с сыром',6,{eggs:6,chee:60,mayo:40},'2 половинки на порцию, идея закуски',0,1,0],
+['cavb','Закуски','Бутерброды с красной икрой',8,{bat:200,but:70,cav:120},'2 штуки на порцию, идея закуски',0,1,0],
+['veg','Закуски','Овощная тарелка',8,{cuc:600,tom:600},'150 г на порцию, идея закуски',0,1,0],
+['mnd','Фрукты','Мандарины',1,{mand:250},'250 г на порцию',0,1,0]];
+const def=()=>({g:8,on:Object.fromEntries(D0.map(d=>[d[0],d[8]])),k:Object.fromEntries(D0.map(d=>[d[0],d[7]])),pr:{},own:[],op:{},done:{}});
+const KEY='prazdnik1';let st=def();
+const load=o=>{if(o&&o.on){const d=def();st={...d,...o,on:{...d.on,...o.on},k:{...d.k,...o.k}}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const num=n=>(+n.toFixed(2)).toLocaleString('ru-RU');
+const dishes=()=>[...D0,...st.own];
+const prod=id=>P0[id]||[st.op[id].n,st.op[id].u,'z'];
+const amt=(q,u)=>u==='шт'?num(Math.ceil(q-1e-6))+' шт':q>=1000?num(Math.ceil(q/50-1e-6)*.05)+(u==='г'?' кг':' л'):num(Math.ceil(q/5-1e-6)*5)+' '+u;
+const pl=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<15?c:y===1?a:y>1&&y<5?b:c};
+const need=d=>Object.entries(d[4]).map(([i,q])=>[i,q/d[3]*st.g*st.k[d[0]]]);
+function calc(){const t={};for(const d of dishes())if(st.on[d[0]])for(const[i,q]of need(d))t[i]=(t[i]||0)+q;
+ return G.map(([g,n])=>[n,Object.entries(t).filter(([i,q])=>q>0&&prod(i)[2]===g)]).filter(x=>x[1].length)}
+function drawTable(){const n=st.g,R=168,r=Math.min(26,Math.PI*R/n*.8),on=dishes().filter(d=>st.on[d[0]]).slice(0,12);let h='<circle cx="206" cy="208" r="192" fill="#072c21"/><circle cx="200" cy="200" r="192" fill="#fdfefd"/><circle cx="200" cy="200" r="132" fill="none" stroke="#b3123f" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>';
+ for(let i=0;i<n;i++){const a=360/n*i;h+=`<g transform="rotate(${a} 200 200) translate(200 ${200-R+8})"><circle cx="2" cy="3" r="${r}" fill="#d5ddd8"/><circle r="${r}" fill="#fff" stroke="#b3123f" stroke-width="2"/><circle r="${r*.62}" fill="#e4efe9"/></g>`}
+ const col=['#f7941d','#b3123f','#7fa84a','#ffd166','#e0607e','#d98a4b'];
+ on.forEach((d,i)=>{const m=on.length,rr=m<4?m<2?0:50:i?86:0,a=6.283*i/(m<4?m:m-1),x=200+rr*Math.cos(a),y=200+rr*Math.sin(a),q=m<10?27:21,c=col[i%6];
+  h+=`<g transform="translate(${x} ${y})"><circle cx="2" cy="4" r="${q}" fill="#d5ddd8"/><circle r="${q}" fill="#2b1030"/><circle r="${q*.8}" fill="${c}"/><circle cx="${-q*.25}" cy="${-q*.2}" r="${q*.2}" fill="#fff" opacity=".75"/><circle cx="${q*.3}" cy="${q*.15}" r="${q*.17}" fill="#2b1030" opacity=".35"/><circle cx="${-q*.05}" cy="${q*.42}" r="${q*.14}" fill="#fff" opacity=".6"/></g>`});
+ $('table').innerHTML=h}
+function menu(){const gs=[...new Set(dishes().map(d=>d[1]))];
+ $('menu').innerHTML=gs.map(g=>`<h3>${g}</h3><div class="dl">`+dishes().filter(d=>d[1]===g).map(d=>{const i=d[0],on=st.on[i];
+  return`<div class="d ${on?'':'off'}"><input type="checkbox" id="d-${i}" data-d="${i}" ${on?'checked':''}><label for="d-${i}">${esc(d[2])}</label><div class="st"><button data-k="${i}" data-v="-.25" aria-label="Меньше: ${esc(d[2])}">−</button><span>× ${num(st.k[i])}</span><button data-k="${i}" data-v=".25" aria-label="Больше: ${esc(d[2])}">+</button></div><small>${esc(d[5])}${d[6]?`. Рецепт: <a href="${d[6][1]}">${d[6][0]}</a>`:''} ${d[9]?`<button class="del" data-del="${i}">Удалить</button>`:''}</small><ul class="ing">${need(d).map(([j,q])=>`<li><span>${esc(prod(j)[0])}</span><b>${amt(q,prod(j)[1])}</b></li>`).join('')}${X[i]?`<li><span>Ещё: ${X[i]}</span></li>`:''}</ul></div>`}).join('')+'</div>').join('')}
+function view(){const gs=calc(),n=gs.reduce((a,g)=>a+g[1].length,0),nd=dishes().filter(d=>st.on[d[0]]).length;
+ if(document.activeElement!==$('guests'))$('guests').value=st.g;drawTable();
+ $('sum').innerHTML=n?`<b>${nd} ${pl(nd,'блюдо','блюда','блюд')}</b>${n} ${pl(n,'продукт','продукта','продуктов')} в списке покупок`:'Отметьте хотя бы одно блюдо';
+ $('list').innerHTML=gs.map(([g,r])=>`<div class="gr"><h3>${g}</h3>`+r.map(([i,q])=>`<label class="r ${st.done[i]?'done':''}"><input type="checkbox" id="x-${i}" data-x1="${i}" ${st.done[i]?'checked':''}><span>${esc(prod(i)[0])}</span><b>${amt(q,prod(i)[1])}</b></label>`).join('')+'</div>').join('')||'<p>Список пуст: в меню нет блюд.</p>';
+ $('pantry').textContent=n?'Проверьте дома: '+[...new Set(dishes().filter(d=>st.on[d[0]]&&X[d[0]]).flatMap(d=>X[d[0]].split(', ')))].join(', ')+'.':'';save()}
+const setG=v=>{st.g=Math.min(60,Math.max(1,Math.round(v)||1));menu();view()};
+function init(){menu();view();
+ $('gm').onclick=()=>setG(st.g-1);$('gp').onclick=()=>setG(st.g+1);
+ $('guests').oninput=e=>{if(+e.target.value>0)setG(+e.target.value)};$('guests').onblur=()=>{$('guests').value=st.g};
+ $('menu').onchange=e=>{const i=e.target.dataset.d;if(i){st.on[i]=e.target.checked?1:0;menu();view();$('d-'+i).focus()}};
+ $('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v,del}=b.dataset;
+  if(k){st.k[k]=Math.min(4,Math.max(.25,st.k[k]+ +v));menu();view();document.querySelector(`[data-k="${k}"][data-v="${v}"]`).focus()}
+  if(del){st.own=st.own.filter(d=>d[0]!==del);delete st.on[del];menu();view()}};
+ $('list').onchange=e=>{const i=e.target.dataset.x1;if(i){st.done[i]=e.target.checked?1:0;view();$('x-'+i).focus()}};
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+ $('add').onclick=()=>{$('ae').textContent='';$('ad').showModal()};
+ $('af').onsubmit=e=>{e.preventDefault();const nm=$('an').value.trim(),po=parseInt($('ap').value),ing={},np={},low=s=>s.toLowerCase().replace(/ё/g,'е');
+  if(!nm||!(po>0)){$('ae').textContent='Укажите название и число порций';return}
+  for(const l of $('ai').value.split('\n').map(x=>x.trim()).filter(Boolean)){const m=l.match(/^(.+?)[\s:—–-]+(\d+(?:[.,]\d+)?)\s*(кг|г|гр|л|мл|шт)\.?$/i);
+   if(!m){$('ae').textContent=`Не понял строку «${l}». Нужно так: Свёкла 600 г`;return}
+   let q=parseFloat(m[2].replace(',','.')),u=m[3].toLowerCase();if(u==='гр')u='г';if(u==='кг'){q*=1000;u='г'}if(u==='л'){q*=1000;u='мл'}
+   const w=low(m[1].trim()),pool=[...Object.keys(P0),...Object.keys(st.op),...Object.keys(np)],get=i=>P0[i]||[(st.op[i]||np[i]).n,(st.op[i]||np[i]).u];
+   let id=pool.find(i=>low(get(i)[0])===w&&get(i)[1]===u)||pool.find(i=>low(get(i)[0]).split(/[ ,]/)[0]===w&&get(i)[1]===u);
+   if(!id){id='o'+Date.now()+Object.keys(np).length;np[id]={n:m[1].trim(),u}}ing[id]=(ing[id]||0)+q}
+  if(!Object.keys(ing).length){$('ae').textContent='Добавьте хотя бы один продукт';return}
+  const id='u'+Date.now();Object.assign(st.op,np);st.own.push([id,'Свои блюда',nm,po,ing,'ваш рецепт',0,1,1,1]);st.on[id]=1;st.k[id]=1;e.target.reset();$('ad').close();menu();view()};
+ const flash=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,2000)};
+ $('copy').onclick=async e=>{const b=e.currentTarget,t=`Список покупок на ${st.g} чел.\n`+calc().map(([g,r])=>`\n${g}\n`+r.map(([i,q])=>`${st.done[i]?'✓':'☐'} ${prod(i)[0]}: ${amt(q,prod(i)[1])}`).join('\n')).join('\n')+'\n\n'+$('pantry').textContent;
+  try{await navigator.clipboard.writeText(t);flash(b,'Скопировано')}catch(x){flash(b,'Не удалось скопировать')}};
+ $('unc').onclick=()=>{st.done={};view()};
+ let arm=0;$('rst').onclick=e=>{if(!arm){arm=1;flash(e.currentTarget,'Точно сбросить? Нажмите ещё раз');setTimeout(()=>arm=0,2000);return}arm=0;st=def();menu();view()}}
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+init();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
